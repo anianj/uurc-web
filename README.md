@@ -38,7 +38,7 @@ UURC_TLS_CERT_DIR=/path/to/certs \
   docker compose -f compose.yml -f compose.https.yml up -d --build
 ```
 
-The app is then on `https://<your-domain>:8443` (`UURC_HTTPS_PORT` changes the port), and plain HTTP is bound to `127.0.0.1:8787` only.
+The app is then on `https://<your-domain>:8787` (`UURC_HTTPS_PORT` changes the port), and plain HTTP moves to `127.0.0.1:18787` (`UURC_HTTP_PORT`).
 
 ## Cloudflare
 

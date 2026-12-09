@@ -38,7 +38,7 @@ UURC_TLS_CERT_DIR=/path/to/certs \
   docker compose -f compose.yml -f compose.https.yml up -d --build
 ```
 
-之后通过 `https://<你的域名>:8443` 访问（端口可用 `UURC_HTTPS_PORT` 修改），HTTP 端口只绑定在 `127.0.0.1:8787`。
+之后通过 `https://<你的域名>:8787` 访问（端口可用 `UURC_HTTPS_PORT` 修改），HTTP 改为只监听 `127.0.0.1:18787`（`UURC_HTTP_PORT`）。
 
 ## Cloudflare
 

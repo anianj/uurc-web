@@ -3,18 +3,18 @@
 #   UURC_TLS_CERT_DIR=/path/to/certs docker compose -f compose.yml -f compose.https.yml up -d --build
 #
 # UURC_TLS_CERT_DIR must contain fullchain.pem and privkey.pem.
-# The plain-HTTP port is then bound to 127.0.0.1 only.
+# HTTPS takes over port 8787; plain HTTP moves to 127.0.0.1:18787.
 services:
   uurc-web:
     ports: !override
-      - "127.0.0.1:${UURC_HTTP_PORT:-8787}:8787"
+      - "127.0.0.1:${UURC_HTTP_PORT:-18787}:8787"
 
   https:
     image: caddy:2-alpine
     depends_on:
       - uurc-web
     ports:
-      - "${UURC_HTTPS_PORT:-8443}:8443"
+      - "${UURC_HTTPS_PORT:-8787}:8443"
     volumes:
       - ./deploy/https/Caddyfile:/etc/caddy/Caddyfile:ro
       - ${UURC_TLS_CERT_DIR:?set UURC_TLS_CERT_DIR to a directory with fullchain.pem and privkey.pem}:/certs:ro

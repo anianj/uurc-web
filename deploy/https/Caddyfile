@@ -1,6 +1,13 @@
 {
 	auto_https off
 	admin off
+	servers {
+		# Redirect plain-HTTP requests that hit the HTTPS port.
+		listener_wrappers {
+			http_redirect
+			tls
+		}
+	}
 }
 
 https://:8443 {
