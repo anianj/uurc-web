@@ -29,6 +29,17 @@ curl -O https://raw.githubusercontent.com/iola1999/uurc-web/main/compose.yml
 docker compose up -d
 ```
 
+### HTTPS
+
+Browsers only allow clipboard access outside `localhost` on HTTPS pages. To serve over HTTPS with your own certificate, put `fullchain.pem` and `privkey.pem` in a directory and run:
+
+```bash
+UURC_TLS_CERT_DIR=/path/to/certs \
+  docker compose -f compose.yml -f compose.https.yml up -d --build
+```
+
+The app is then on `https://<your-domain>:8443` (`UURC_HTTPS_PORT` changes the port), and plain HTTP is bound to `127.0.0.1:8787` only.
+
 ## Cloudflare
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/iola1999/uurc-web)

@@ -1,0 +1,9 @@
+{
+	auto_https off
+	admin off
+}
+
+https://:8443 {
+	tls /certs/fullchain.pem /certs/privkey.pem
+	reverse_proxy uurc-web:8787
+}

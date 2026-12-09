@@ -29,6 +29,17 @@ curl -O https://raw.githubusercontent.com/iola1999/uurc-web/main/compose.yml
 docker compose up -d
 ```
 
+### HTTPS
+
+浏览器只允许 `localhost` 或 HTTPS 页面访问剪贴板。用自己的证书开启 HTTPS：把 `fullchain.pem` 和 `privkey.pem` 放进一个目录，然后执行：
+
+```bash
+UURC_TLS_CERT_DIR=/path/to/certs \
+  docker compose -f compose.yml -f compose.https.yml up -d --build
+```
+
+之后通过 `https://<你的域名>:8443` 访问（端口可用 `UURC_HTTPS_PORT` 修改），HTTP 端口只绑定在 `127.0.0.1:8787`。
+
 ## Cloudflare
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/iola1999/uurc-web)
